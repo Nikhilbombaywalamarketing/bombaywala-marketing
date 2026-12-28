@@ -469,6 +469,16 @@ export const testimonials = [
   },
 ];
 
+// ── Recognition & downloads ──────────────────────────────────
+export const recognition = {
+  issuer: "Government of India · Ministry of Commerce & Industry · DPIIT",
+  certificateNumber: "DIPP207307",
+  issueDate: "11 June 2025",
+  certificateUrl: "/Startup-India-Recognition-Certificate.pdf",
+};
+
+export const companyProfileUrl = "/TBW-Company-Profile-2026.pdf";
+
 // ── About ────────────────────────────────────────────────────
 export const aboutContent = {
   story:

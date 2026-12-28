@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { siteConfig, aboutContent } from "@/lib/config";
+import { motion } from "framer-motion";
+import { ArrowRight, Award, Download } from "lucide-react";
+import { siteConfig, aboutContent, recognition, companyProfileUrl } from "@/lib/config";
 import { FadeInUp } from "@/components/shared/FadeInUp";
 import SEO from "@/components/shared/SEO";
 import { Button } from "@/components/ui/button";
@@ -70,6 +71,41 @@ export default function About() {
         </div>
       </section>
 
+      {/* Recognition */}
+      <section className="pg-section-alt">
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+          <FadeInUp style={{ marginBottom: "3.5rem" }}>
+            <span className="overline">Recognition</span>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 400, marginTop: "0.875rem", letterSpacing: "-0.02em", color: "hsl(var(--foreground))", fontStyle: "italic" }}>Backed by Startup India</h2>
+          </FadeInUp>
+          <FadeInUp>
+            <div className="liquid-glass metric-card" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2rem", padding: "2.5rem" }}>
+              <motion.div
+                animate={{ scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                style={{ width: "64px", height: "64px", borderRadius: "50%", background: "hsl(var(--orange) / 0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+              >
+                <Award size={28} style={{ color: "hsl(var(--orange))" }} />
+              </motion.div>
+              <div style={{ flex: "1 1 280px" }}>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "1.2rem", color: "hsl(var(--foreground))", fontStyle: "italic" }}>Recognized by Startup India</div>
+                <p style={{ fontSize: "0.8rem", color: "hsl(var(--muted-foreground))", marginTop: "0.5rem", lineHeight: 1.7 }}>
+                  {siteConfig.legalName} is recognized as a startup by the {recognition.issuer}.
+                </p>
+                <p style={{ fontSize: "0.72rem", color: "hsl(var(--muted-foreground))", marginTop: "0.6rem", letterSpacing: "0.03em" }}>
+                  Certificate No. {recognition.certificateNumber} &middot; Issued {recognition.issueDate}
+                </p>
+              </div>
+              <Button asChild variant="outline" size="sm" className="rounded-full">
+                <a href={recognition.certificateUrl} target="_blank" rel="noopener noreferrer">
+                  View Certificate <ArrowRight size={14} />
+                </a>
+              </Button>
+            </div>
+          </FadeInUp>
+        </div>
+      </section>
+
       {/* Team */}
       <section className="pg-section-alt">
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -95,9 +131,16 @@ export default function About() {
       <section className="pg-section" style={{ textAlign: "center" }}>
         <FadeInUp>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 400, color: "hsl(var(--foreground))", marginBottom: "1.5rem", fontStyle: "italic" }}>Work With Us</h2>
-          <Button asChild variant="orange" size="xl" className="rounded-full">
-            <Link to="/contact">Start a Project <ArrowRight size={14} /></Link>
-          </Button>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem" }}>
+            <Button asChild variant="orange" size="xl" className="rounded-full">
+              <Link to="/contact">Start a Project <ArrowRight size={14} /></Link>
+            </Button>
+            <Button asChild variant="outline" size="xl" className="rounded-full">
+              <a href={companyProfileUrl} target="_blank" rel="noopener noreferrer">
+                Download Company Profile <Download size={14} />
+              </a>
+            </Button>
+          </div>
         </FadeInUp>
       </section>
     </>
