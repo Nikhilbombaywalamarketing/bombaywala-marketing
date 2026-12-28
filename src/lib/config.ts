@@ -55,6 +55,7 @@ export const caseStudies = [
     ],
     accentColor: "#FF5500",
     tags: ["E-commerce", "Meta Ads", "Shopify"],
+    image: "/images/case-study-siddhohum.jpg",
   },
   {
     id: "diya-seating",
@@ -103,6 +104,7 @@ export const caseStudies = [
     accentColor: "#FF5500",
     tags: ["Influencer", "Meta Ads", "SMM"],
     featured: true,
+    image: "/images/case-study-poshpankh.jpg",
   },
   {
     id: "tanya-dance",
@@ -120,6 +122,7 @@ export const caseStudies = [
     accentColor: "#00B4FF",
     tags: ["Branding", "SMM", "Meta Ads"],
     featured: true,
+    image: "/images/case-study-tanya.jpg",
   },
   {
     id: "ramkishan-agri",

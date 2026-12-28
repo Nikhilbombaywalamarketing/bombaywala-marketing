@@ -52,6 +52,18 @@ export default function CaseStudies() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1.5rem" }}>
                 {filtered.map(cs => (
                   <div key={cs.id} className="metric-card" style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                    {"image" in cs && cs.image && (
+                      <div style={{ margin: "-2rem -2rem 0", overflow: "hidden" }}>
+                        <img
+                          src={cs.image}
+                          alt={`${cs.client} — ${cs.industry} case study by Bombaywala Marketing`}
+                          loading="lazy"
+                          style={{ width: "100%", height: "180px", objectFit: "cover", display: "block", transition: "transform 0.6s ease-out" }}
+                          onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
+                          onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                        />
+                      </div>
+                    )}
                     <div style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", color: "hsl(var(--foreground))", fontStyle: "italic" }}>{cs.client}</div>
                     <span className="tag-pill">{cs.industry}</span>
                     <div style={{ fontFamily: "var(--font-display)", fontSize: "1.75rem", fontWeight: 400, color: "hsl(var(--orange))", lineHeight: 1.1, fontStyle: "italic" }}>{cs.result}</div>

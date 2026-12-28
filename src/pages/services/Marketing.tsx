@@ -5,6 +5,14 @@ import { FadeInUp } from "@/components/shared/FadeInUp";
 import { Button } from "@/components/ui/button";
 import PageSEO from "@/components/shared/SEO";
 
+const photoGallery = [
+  { src: "/images/product-photography-4.jpg", alt: "Siddhohum lifestyle shoot — product photography by Bombaywala Marketing", big: true },
+  { src: "/images/product-photography-2.jpg", alt: "Fashion product photography — model shoot for an ecommerce client" },
+  { src: "/images/product-photography-1.jpg", alt: "Lifestyle product photography — beverage styling shoot" },
+  { src: "/images/product-photography-3.jpg", alt: "Flatlay product photography — lifestyle styling" },
+  { src: "/images/product-photography-5.jpg", alt: "Lifestyle product photography — bed tray styling shoot" },
+];
+
 const allServices = marketingServices;
 
 export default function Marketing() {
@@ -70,6 +78,27 @@ export default function Marketing() {
               <Link to="/contact">Get a Custom Quote <ArrowRight size={14} /></Link>
             </Button>
           </FadeInUp>
+        </div>
+      </section>
+
+      <section className="pg-section-alt">
+        <div className="max-w">
+          <FadeInUp style={{ marginBottom: "3rem" }}>
+            <span className="overline">Product Photography</span>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)", fontWeight: 400, marginTop: "0.75rem", letterSpacing: "-0.02em", color: "hsl(var(--foreground))", fontStyle: "italic" }}>
+              Shoots That Sell
+            </h2>
+            <p style={{ fontSize: "0.9rem", color: "hsl(var(--muted-foreground))", maxWidth: "560px", marginTop: "1rem", lineHeight: 1.65 }}>
+              Real work from our studio and on-location shoots for ecommerce and D2C brands — styled, shot and edited in-house.
+            </p>
+          </FadeInUp>
+          <div className="photo-bento">
+            {photoGallery.map((p, i) => (
+              <FadeInUp key={p.src} delay={i * 0.08} className={p.big ? "pb-big" : undefined}>
+                <img src={p.src} alt={p.alt} loading="lazy" />
+              </FadeInUp>
+            ))}
+          </div>
         </div>
       </section>
     </>
